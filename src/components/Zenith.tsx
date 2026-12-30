@@ -1,103 +1,96 @@
+"use client";
+
 import { motion } from "motion/react";
-import menuData from "@/data/menu";
+import { Coffee } from "lucide-react";
+import { MENU_DATA } from "@/data/menu";
+import { CloudPattern, WavePattern } from "@/components/ImagePlaceholder";
 
 /**
  * Zenith - Japanese-inspired brewing experience section.
- *
- * Features:
- * - AeroPress, French Press, Pour Over V60, Syphon, Kalita,
- *   Clever Dripper, Chemex, Origami and Moka Pot
- * - Brand phrase: "Brewed with Passion, Poured with Purpose"
- * - "Choose hot or iced. Ask your server for the freshest
- *   specialty Indian coffees."
  */
-
 export function Zenith() {
-  const zenith = menuData.zenith;
+  const zenith = MENU_DATA.zenith;
 
   return (
     <section
-      className="py-24 relative overflow-hidden"
+      id="zenith"
+      className="relative scroll-mt-20 overflow-hidden bg-sand/30 py-24"
     >
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Decorative wave */}
+      <div className="mx-auto max-w-7xl px-6">
         <WavePattern
           size={80}
-          color="rgba(217, 75, 63, 0.1)"
-          className="absolute top-0 left-1/2 -translate-x-1/2"
+          color="rgba(217, 75, 63, 0.12)"
+          className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2"
         />
 
-        <div className="prose lg:prose-xl max-w-2xl mx-auto">
-          {/* Section header */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--color-vermilion, #d94b3f)]/10 text-[var(--color-vermilion, #d94b3f)] text-sm font-medium uppercase tracking-wider mb-10 rounded-full">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full bg-vermilion/10 px-3 py-1.5 text-sm font-medium uppercase tracking-wider text-vermilion">
             <CloudPattern size={12} className="h-3 w-3" />
             ZENITH
           </div>
 
-          {/* Brand phrase - prominent */}
           <motion.p
-            className="mb-12 text-3xl md:text-4xl font-display font-bold text-[var(--color-espresso, #241b18)] leading-relaxed text-center"
-            animate={{ opacity: [0, 1], y: [20, 0] }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mb-6 font-display text-3xl font-bold leading-snug text-espresso md:text-4xl"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
           >
-            "{zenith.brandPhrase || 'Brewed with Passion, Poured with Purpose'}"
+            &ldquo;{zenith.brandPhrase}&rdquo;
           </motion.p>
 
-          {/* Description */}
           <motion.p
-            className="mb-10 text-lg text-[var(--color-espresso, #241b18)] leading-relaxed"
-            animate={{ opacity: [0, 1], y: [20, 0] }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mb-4 text-lg leading-relaxed text-espresso/85"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
             {zenith.description}
           </motion.p>
 
-          {/* Price */}
-          <div className="mb-12 text-center">
-            <motion.div
-              className="inline-block bg-[var(--color-vermilion, #d94b3f)] text-[var(--color-ivory, #f5f0e7)] font-display font-bold py-3 px-8 rounded-full"
-              animate={{ opacity: [0, 1], y: [20, 0], scale: [0.9, 1] }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+          <motion.p
+            className="mb-8 text-sm font-medium text-espresso/75"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+          >
+            {zenith.availability} {zenith.note}
+          </motion.p>
+
+          <div className="mb-12">
+            <motion.span
+              className="inline-block rounded-full bg-vermilion px-8 py-3 font-display text-xl font-bold text-ivory"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.2 }}
             >
               ₹{zenith.price}
-            </motion.div>
+            </motion.span>
           </div>
+        </div>
 
-          {/* Brewing techniques grid */}
-          <motion.div
-            className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl mx-auto"
-            animateChildren
-            duration="0.6"
-          >
-            {zenith.techniques.map((technique) => (
-              <motion.div
-                key={technique}
-                className="bg-[var(--color-ivory, #f5f0e7)] rounded-xl p-6 text-center border border-[var(--color-vermilion, #d94b3f)]/20"
-                animate={{ opacity: [0, 1], y: [20, 0] }}
-                transition={{ duration: 0.5, delay: technique.index * 0.08 }}
-              >
-                <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[var(--color-vermilion, #d94b3f)]/10 flex items-center justify-center">
-                  <technique
-                    className="text-[var(--color-vermilion, #d94b3f)]"
-                  />
-                </div>
-                <motion.h4
-                  className="text-lg font-display font-medium text-[var(--color-espresso, #241b18)] mb-2"
-                  animate={{ opacity: [0, 1], y: [10, 0] }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {technique}
-                </motion.h4>
-                <motion.p
-                  className="text-sm text-[var(--color-espresso, #241b18)]"
-                  animate={{ opacity: [0, 1], y: [10, 0] }}
-                  transition={{ duration: 0.4 }}
-                >
-                  Ask your server for the freshest specialty Indian coffees.
-                </motion.p>
-              </motion.div>
-            ))}
-          </motion.div>
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {zenith.techniques.map((technique, index) => (
+            <motion.div
+              key={technique}
+              className="rounded-xl border border-vermilion/20 bg-ivory p-6 text-center"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.25) }}
+            >
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-vermilion/10">
+                <Coffee className="h-5 w-5 text-vermilion" aria-hidden="true" />
+              </div>
+              <h3 className="mb-1 font-display text-lg font-medium text-espresso">
+                {technique}
+              </h3>
+              <p className="text-sm text-espresso/75">{zenith.availability}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

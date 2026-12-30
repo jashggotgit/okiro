@@ -23,6 +23,7 @@ export type MenuCategory = {
 };
 
 export type Zenith = {
+  brandPhrase: string;
   description: string;
   price: number;
   availability: string;
@@ -202,6 +203,7 @@ export const MENU_DATA: MenuData = {
     },
   ],
   zenith: {
+    brandPhrase: "Brewed with Passion, Poured with Purpose",
     description:
       "Hand-brewed using traditional Japanese brewing methods, crafted one cup at a time to highlight the coffee's true character.",
     price: 220,
@@ -220,4 +222,6 @@ export const MENU_DATA: MenuData = {
     ],
   },
 };
+
+export default MENU_DATA;
 

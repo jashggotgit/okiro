@@ -1,143 +1,118 @@
+"use client";
+
 import { motion } from "motion/react";
-import { MapMarker, Phone, Mail, Globe, Clock } from "lucide-react";
+import { MapPin, Phone, Clock } from "lucide-react";
+import { CloudPattern } from "@/components/ImagePlaceholder";
+
+const ADDRESS =
+  "VIP Estate, A-25, Khamardih Road, beside CRPF, VIP Colony, Raipur, Chhattisgarh 492014, India";
+const PHONE = "+91 99811 99949";
+const HOURS =
+  "8:00 AM – 11:30 PM, seven days a week, subject to confirmation";
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=VIP+Estate,+A-25,+Khamardih+Road,+beside+CRPF,+VIP+Colony,+Raipur,+Chhattisgarh+492014,+India";
 
 /**
  * VisitUs - Contact and directions section.
- *
- * Includes:
- * - Okiro Coffee Roasters address
- * - Click-to-call phone link
- * - Google Maps directions
- * - Opening hours
- * - Contact information
  */
-
 export function VisitUs() {
-  const address = "VIP Estate, A-25, Khamardih Road, beside CRPF, VIP Colony, Raipur, Chhattisgarh 492014, India";
-  const phone = "+91 99811 99949";
-  const hours = "8:00 AM – 11:30 PM, seven days a week, subject to confirmation";
-
   return (
     <section
-      className="py-24 bg-[var(--color-espresso, #241b18)] relative overflow-hidden"
+      id="contact"
+      className="relative scroll-mt-20 overflow-hidden bg-espresso py-24"
     >
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Section header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--color-vermilion, #d94b3f)]/10 text-[var(--color-vermilion, #d94b3f)] text-sm font-medium uppercase tracking-wider mb-6 rounded-full">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-16 text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-vermilion/15 px-3 py-1.5 text-sm font-medium uppercase tracking-wider text-vermilion">
             <CloudPattern size={12} className="h-3 w-3" />
             VISIT US
           </div>
 
           <motion.h2
-            className="text-4xl md:text-5xl font-display font-bold text-[var(--color-ivory, #f5f0e7)] leading-tight"
-            animate={{ opacity: [0, 1], y: [20, 0] }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-display text-4xl font-bold leading-tight text-ivory md:text-5xl"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
           >
             Visit Us
           </motion.h2>
         </div>
 
-        {/* Contact Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Address */}
-          <div>
-            <motion.div
-              className="flex items-start gap-3 mb-4"
-              animate={{ opacity: [0, 1], y: [10, 0] }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <MapMarker
-                className="text-[var(--color-vermilion, #d94b3f)] flex-shrink-0 mt-1"
-                width={20}
-                height={20}
-              />
-              <div>
-                <motion.p
-                  className="text-[var(--color-ivory, #f5f0e7)] font-medium"
-                  animate={{ opacity: [0, 1], x: [10, 0] }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  {address}
-                </motion.p>
-              </div>
-            </motion.div>
-          </div>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <motion.div
+            className="flex items-start gap-3"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+          >
+            <MapPin
+              className="mt-1 h-5 w-5 shrink-0 text-vermilion"
+              aria-hidden="true"
+            />
+            <p className="text-sm leading-relaxed font-medium text-ivory">
+              {ADDRESS}
+            </p>
+          </motion.div>
 
-          {/* Phone - click-to-call */}
-          <div>
-            <motion.div
-              className="flex items-center gap-3 mb-4"
-              animate={{ opacity: [0, 1], y: [10, 0] }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+          <motion.div
+            className="flex items-start gap-3"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+          >
+            <Phone
+              className="mt-1 h-5 w-5 shrink-0 text-vermilion"
+              aria-hidden="true"
+            />
+            <a
+              href={`tel:${PHONE.replace(/\s+/g, "")}`}
+              className="font-medium text-ivory transition-colors hover:text-vermilion"
             >
-              <Phone
-                className="text-[var(--color-vermilion, #d94b3f)] flex-shrink-0 mt-1"
-                width={20}
-                height={20}
-              />
-              <div>
-                <motion.a
-                  href={`tel:${phone.replace(/\s+/g, "")}`}
-                  className="text-[var(--color-ivory, #f5f0e7)] font-medium transition-colors"
-                  animate={{ opacity: [0, 1], x: [10, 0] }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                >
-                  {phone}
-                </motion.a>
-              </div>
-            </motion.div>
-          </div>
+              {PHONE}
+            </a>
+          </motion.div>
 
-          {/* Hours */}
-          <div>
-            <motion.div
-              className="flex items-start gap-3 mb-4"
-              animate={{ opacity: [0, 1], y: [10, 0] }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <Clock
-                className="text-[var(--color-vermilion, #d94b3f)] flex-shrink-0 mt-1"
-                width={20}
-                height={20}
-              />
-              <div>
-                <motion.p
-                  className="text-[var(--color-ivory, #f5f0e7)] font-medium"
-                  animate={{ opacity: [0, 1], x: [10, 0] }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                >
-                  {hours}
-                </motion.p>
-              </div>
-            </motion.div>
-          </div>
+          <motion.div
+            className="flex items-start gap-3"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
+          >
+            <Clock
+              className="mt-1 h-5 w-5 shrink-0 text-vermilion"
+              aria-hidden="true"
+            />
+            <p className="text-sm leading-relaxed font-medium text-ivory">
+              {HOURS}
+            </p>
+          </motion.div>
 
-          {/* Google Maps link */}
-          <div>
-            <motion.a
-              href="https://www.google.com/maps/search/?api=1&query=VIP+Estate,+A-25,+Khamardih+Road,+beside+CRPF,+VIP+Colony,+Raipur,+Chhattisgarh+492014,+India"
-              className="grid grid-cols-2 gap-2 items-center"
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.2 }}
+          >
+            <a
+              href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              animate={{ opacity: [0, 1], y: [10, 0] }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              className="inline-flex items-center gap-3 rounded-xl border border-vermilion/40 px-4 py-3 transition-colors hover:bg-vermilion/10"
             >
-              <MapMarker
-                className="text-[var(--color-vermilion, #d94b3f)]"
-                width={20}
-                height={20}
+              <MapPin
+                className="h-5 w-5 shrink-0 text-vermilion"
+                aria-hidden="true"
               />
               <div>
-                <p className="text-[var(--color-ivory, #f5f0e7)] text-sm font-medium">
-                  Get Directions
-                </p>
-                <p className="text-[var(--color-vermilion, #d94b3f)] text-xs">
-                  Open in Maps
-                </p>
+                <p className="text-sm font-medium text-ivory">Get Directions</p>
+                <p className="text-xs text-vermilion">Open in Maps</p>
               </div>
-            </motion.a>
-          </div>
+            </a>
+          </motion.div>
         </div>
       </div>
     </section>

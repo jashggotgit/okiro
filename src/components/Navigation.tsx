@@ -1,168 +1,120 @@
-import { Link } from "next/navigation";
-import { Moon, Sun, List, X, Sunrise, Sunset, Home as HomeIcon } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
 
 /**
- * Navigation - Sophisticated responsive navigation for Okiro Coffee Roasters.
- *
- * Features:
- * - Okiro wordmark/logo.
- * - Home, Our Story, Menu, Experience, Visit Us, Menu CTA links.
- * - Mobile hamburger menu with smooth transitions.
- * - Desktop horizontal layout.
- * - Active link highlighting.
- * - Responsive breakpoints.
- * - Motion-aware animations using Motion for React.
+ * Navigation - Responsive navigation for Okiro Coffee Roasters.
  */
+const NAV_LINKS = [
+  { href: "#top", label: "Home" },
+  { href: "#our-story", label: "Our Story" },
+  { href: "#menu", label: "Menu" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Visit Us" },
+];
 
 export function Navigation() {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleMenuToggle = () => setIsMenuOpen(!isMenuOpen);
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
 
-  const navLinks = [
-    { href: "/", label: "Home", isHome: true },
-    { href: "/our-story", label: "Our Story" },
-    { href: "/menu", label: "Menu" },
-    { href: "/experience", label: "Experience" },
-    { href: "/visit-us", label: "Visit Us" },
-  ];
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <nav
-      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-[var(--color-ivory, #f5f0e7)]/80 border-b border-[var(--color-vermilion, #d94b3f)]/20"
-    >
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Okiro Wordmark */}
-        <Link
-          href="/"
-          className="font-display text-2xl font-bold tracking-wider text-[var(--color-espresso, #241b18)] hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-        >
-          OKIRO
-        </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className={`relative ${
-                // Simple active state - link with hash or current path
-                link.isHome
-                  ? ""
-                  : ""
-              } hover:text-[var(--color-vermilion, #d94b3f)] transition-colors`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={handleMenuToggle}
-          className="md:hidden p-2"
-          aria-label="Open navigation menu"
-        >
-          {isMenuOpen ? <X className="text-[var(--color-espresso, #241b18)]" /> : <HomeIcon className="text-[var(--color-espresso, #241b18)]" />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div
-          className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 pt-20"
-          aria-label="Close navigation menu"
-        >
-          <button
-            onClick={handleMenuToggle}
-            className="absolute top-6 right-6 p-2"
-            aria-label="Close navigation menu"
+    <>
+      <nav
+        aria-label="Primary"
+        className="fixed top-0 left-0 right-0 z-50 border-b border-vermilion/20 bg-ivory/85 backdrop-blur-lg"
+      >
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+          <Link
+            href="#top"
+            className="font-display text-2xl font-bold tracking-wider text-espresso transition-colors hover:text-vermilion"
           >
-            {isMenuOpen ? <X className="text-[var(--color-espresso, #241b18)]" /> : null}
-          </button>
+            OKIRO
+          </Link>
 
-          <nav className="flex flex-col gap-6">
-            {navLinks.map((link) => (
+          <div className="hidden items-center gap-8 md:flex">
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className={`text-2xl font-display font-bold text-[var(--color-espresso, #241b18)] hover:text-[var(--color-vermilion, #d94b3f)] transition-colors`}
+                className="text-sm font-medium text-espresso transition-colors hover:text-vermilion"
               >
                 {link.label}
               </Link>
             ))}
-          </nav>
-
-          {/* CTA Buttons */}
-          <div className="mt-8 flex gap-4">
             <Link
-              href="/menu"
-              className="bg-[var(--color-vermilion, #d94b3f)] text-[var(--color-ivory, #f5f0e7)] font-display font-bold py-3 px-6 rounded-full transition-all hover:opacity-90"
+              href="#menu"
+              className="rounded-full bg-vermilion px-5 py-2 font-display text-sm font-bold text-ivory transition-opacity hover:opacity-90"
+            >
+              Explore Menu
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="rounded-lg p-2 text-espresso transition-colors hover:bg-vermilion/10 hover:text-vermilion md:hidden"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation-drawer"
+          >
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </nav>
+
+      {isMenuOpen && (
+        <div
+          id="mobile-navigation-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-ivory px-6 pt-20 md:hidden"
+        >
+          <div className="flex flex-col items-center gap-6">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={closeMenu}
+                className="font-display text-2xl font-bold text-espresso transition-colors hover:text-vermilion"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-wrap justify-center gap-4">
+            <Link
+              href="#menu"
+              onClick={closeMenu}
+              className="rounded-full bg-vermilion px-6 py-3 font-display font-bold text-ivory transition-opacity hover:opacity-90"
             >
               Menu
             </Link>
             <Link
-              href="/visit-us"
-              className="border border-[var(--color-vermilion, #d94b3f)] text-[var(--color-vermilion, #d94b3f)] font-display font-bold py-3 px-6 rounded-full transition-all"
+              href="#contact"
+              onClick={closeMenu}
+              className="rounded-full border border-vermilion px-6 py-3 font-display font-bold text-vermilion transition-colors hover:bg-vermilion/10"
             >
               Visit Us
             </Link>
           </div>
         </div>
       )}
-    </nav>
-  );
-}
-
-/**
- * MobileMenu - The slide-in navigation for mobile devices.
- *
- * Uses Motion for staggered entrance animations.
- */
-export function MobileMenu() {
-  const [isOpen, setIsOpen] = React.useState(false);
-
-  return (
-    <div
-      className="fixed inset-0 z-50 hidden md:backdrop-blur-lg bg-[var(--color-ivory, #f5f0e7)]"
-      aria-hidden={!isOpen}
-    >
-      <ul className="flex flex-col items-center gap-8 py-20">
-        <li>
-          <Link
-            href="/"
-            className="font-display text-2xl font-bold text-[var(--color-espresso, #241b18)] hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-          >
-            Home
-          </Link>
-        </li>
-        {["Our Story", "Menu", "Experience", "Visit Us"].map((label) => (
-          <li key={label}>
-            <Link
-              href={`/${label.toLowerCase().replace(/\s+/g, "-")}`}
-              className="font-display text-xl font-medium text-[var(--color-espresso, #241b18)] hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-8 flex gap-4">
-        <Link
-          href="/menu"
-          className="bg-[var(--color-vermilion, #d94b3f)] text-[var(--color-ivory, #f5f0e7)] font-display font-bold py-3 px-6 rounded-full"
-        >
-          Menu
-        </Link>
-        <Link
-          href="/visit-us"
-          className="border border-[var(--color-vermilion, #d94b3f)] text-[var(--color-vermilion, #d94b3f)] font-display font-bold py-3 px-6 rounded-full"
-        >
-          Visit Us
-        </Link>
-      </div>
-    </div>
+    </>
   );
 }

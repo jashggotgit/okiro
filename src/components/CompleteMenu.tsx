@@ -1,152 +1,214 @@
+"use client";
+
+import { useState } from "react";
 import { motion } from "motion/react";
-import menuData from "@/data/menu";
+import { MENU_DATA, type MenuCategory } from "@/data/menu";
+import { CloudPattern } from "@/components/ImagePlaceholder";
+
+const ZENITH_CATEGORY_LABEL = "ZENITH";
+const ALL_CATEGORIES_LABEL = "ALL";
 
 /**
- * CompleteMenu - Interactive menu experience with all 6 categories.
- *
- * Requirements:
- * - Six menu categories (STIR, ASCENT, FLOAT, FUNCTIONAL DRINKS, COLD BREW, ZENITH)
- * - Category navigation
- * - Clear price hierarchy
- * - Responsive mobile layout
- * - Smooth category transitions
- * - Descriptions where supplied
- * - Add-ons
- * - Clear distinction between categories
- * - Centralized structured menu data (from menu.ts)
- * - No invented dietary labels
- * - No missing products
- * - No invented prices
- * - Tax/service charge note displayed
+ * CompleteMenu - Interactive menu experience with all 6 categories
+ * (STIR, ASCENT, FLOAT, FUNCTIONAL DRINKS, COLD BREW, ZENITH).
  */
-
 export function CompleteMenu() {
-  const categories = menuData.menuCategories;
-  const [activeCategory, setActiveCategory] = React.useState(categories[0].label);
+  const categories = MENU_DATA.categories;
+  const zenith = MENU_DATA.zenith;
+  const navLabels = [
+    ALL_CATEGORIES_LABEL,
+    ...categories.map((category) => category.label),
+    ZENITH_CATEGORY_LABEL,
+  ];
 
-  // Display note
-  const displayTaxNote = (
-    <div className="mt-8 text-xs text-[var(--color-vermilion, #d94b3f)]/60">
-      All prices are exclusive of applicable taxes and service charges.
-    </div>
+  const [activeCategory, setActiveCategory] = useState<string>(
+    categories[0]?.label ?? ALL_CATEGORIES_LABEL
   );
+
+  const visibleCategories: MenuCategory[] =
+    activeCategory === ALL_CATEGORIES_LABEL
+      ? categories
+      : categories.filter((category) => category.label === activeCategory);
+
+  const showZenith =
+    activeCategory === ALL_CATEGORIES_LABEL ||
+    activeCategory === ZENITH_CATEGORY_LABEL;
+
+  const hasVisibleContent = visibleCategories.length > 0 || showZenith;
 
   return (
     <section
-      className="py-24 bg-[var(--color-ivory, #f5f0e7)] relative overflow-hidden"
+      id="menu"
+      className="relative scroll-mt-20 overflow-hidden bg-ivory py-24"
     >
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Tax note */}
-        {displayTaxNote}
-
-        {/* Category Navigation */}
-        <div className="grid grid-cols-6 gap-2 mb-12" data-category-nav>
-          {categories.map((category) => (
-            <button
-              key={category.label}
-              type="button"
-              className={`px-4 py-2 rounded-full transition-all ${
-                activeCategory === category.label
-                  ? "bg-[var(--color-vermilion, #d94b3f)] text-[var(--color-ivory, #f5f0e7)] font-display font-medium"
-                  : "border border-[var(--color-vermilion, #d94b3f)] text-[var(--color-espresso, #241b18)] hover:bg-[var(--color-vermilion, #d94b3f)]/20 hover:text-[var(--color-vermilion, #d94b3f)]"
-              }`}
-              onClick={() => setActiveCategory(category.label)}
-              aria-label={`Show ${category.label} menu`}
-            >
-              {category.label}
-            </button>
-          ))}
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-10 max-w-2xl">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-vermilion/10 px-3 py-1.5 text-sm font-medium uppercase tracking-wider text-vermilion">
+            <CloudPattern size={12} className="h-3 w-3" />
+            COMPLETE MENU
+          </div>
+          <h2 className="font-display text-4xl font-bold leading-tight text-espresso md:text-5xl">
+            Our Offerings
+          </h2>
         </div>
 
-        {/* Menu Items Grid */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* Filter items for active category */}
-          const activeItems = categories
-            .flatMap((cat) => cat.items)
-            .filter((item) => {
-              // Show all items when no specific filter, or filter by active category
-              return activeCategory === "ALL" || cat.label === activeCategory;
-            });
-
-          {activeItems.map((item) => {
-            // Find the category this item belongs to
-            const parentCategory = categories.find((cat) =>
-              cat.items.some((i) => i.id === item.id)
-            );
-
+        {/* Category Navigation */}
+        <div
+          className="mb-12 flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Menu categories"
+          data-category-nav
+        >
+          {navLabels.map((label) => {
+            const isActive = activeCategory === label;
             return (
-              <motion.div
-                key={item.id}
-                className="bg-[var(--color-ivory, #f5f0e7)] rounded-xl p-5 border border-transparent hover:border-[var(--color-vermilion, #d94b3f)]/30 transition-all group"
-                animate={{ opacity: [0, 1], y: [20, 0] }}
-                transition={{ duration: 0.5, delay: Math.random() * 0.2 }}
+              <button
+                key={label}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(label)}
+                aria-label={`Show ${label} menu`}
+                className={`rounded-full px-4 py-2 text-sm transition-all ${
+                  isActive
+                    ? "bg-vermilion font-display font-medium text-ivory shadow-sm"
+                    : "border border-vermilion/50 text-espresso hover:border-vermilion hover:bg-vermilion/10 hover:text-vermilion"
+                }`}
               >
-                {/* Item name and price */}
-                <div className="flex items-baseline gap-2 mb-3">
-                  <motion.h3
-                    className="text-lg font-display font-medium text-[var(--color-espresso, #241b18)]"
-                    animate={{ opacity: [0, 1], x: [10, 0] }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    {item.name}
-                  </motion.h3>
-
-                  <motion.span
-                    className="text-2xl font-display font-bold text-[var(--color-espresso, #241b18)]"
-                    animate={{ opacity: [0, 1], x: [-10, 0] }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    ₹{item.price}
-                  </motion.span>
-                </div>
-
-                {/* Description */}
-                {item.description && (
-                  <motion.p
-                    className="text-sm text-[var(--color-espresso, #241b18)] leading-relaxed line-clamp-2 mb-4"
-                    animate={{ opacity: [0, 1], x: [10, 0] }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    {item.description}
-                  </motion.p>
-                )}
-
-                {/* Add-ons */}
-                {item.addOns && item.addOns.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-transparent">
-                    <div className="text-xs text-[var(--color-vermilion, #d94b3f)] font-medium mb-2">
-                      Add-ons:
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {item.addOns.map((addOn) => (
-                        <span
-                          key={addOn.id}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded text-[var(--color-vermilion, #d94b3f)] text-xs"
-                        >
-                          {addOn.name}: +₹{addOn.price}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </motion.div>
+                {label}
+              </button>
             );
           })}
         </div>
 
-        {/* Category empty state */}
-        {categories.length > 0 && (
-          <motion.div
-            key={`empty-${activeCategory}`}
-            className="col-span-full text-center py-20"
-            animate={{ opacity: [0, 1], y: [20, 0] }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-[var(--color-espresso, #241b18)]">
-              Showing {activeCategory === "ALL" ? "all" : activeCategory} items
-            </p>
-          </motion.div>
-        )}
+        {/* Menu Categories */}
+        <motion.div
+          key={activeCategory}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="space-y-14"
+        >
+          {visibleCategories.map((category) => (
+            <div key={category.id} className="space-y-6">
+              <div className="border-b border-vermilion/20 pb-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-2xl font-bold tracking-wide text-espresso md:text-3xl">
+                    {category.label}
+                  </h3>
+                  <span className="font-mono text-xs uppercase tracking-wider text-vermilion">
+                    {category.items.length}{" "}
+                    {category.items.length === 1 ? "item" : "items"}
+                  </span>
+                </div>
+                {category.description && (
+                  <p className="mt-2 text-base text-espresso/80">
+                    {category.description}
+                  </p>
+                )}
+                {category.note && (
+                  <p className="mt-1.5 text-sm font-medium text-vermilion">
+                    {category.note}
+                  </p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {category.items.map((item, index) => (
+                  <motion.div
+                    key={item.id}
+                    className="rounded-xl border border-sand/70 bg-ivory p-5 transition-colors hover:border-vermilion/40"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: Math.min(index * 0.025, 0.2),
+                    }}
+                  >
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h4 className="font-display text-lg font-medium text-espresso">
+                        {item.name}
+                      </h4>
+                      <span className="shrink-0 font-display text-xl font-bold text-espresso">
+                        ₹{item.price}
+                      </span>
+                    </div>
+
+                    {item.description && (
+                      <p className="mt-2 text-sm leading-relaxed text-espresso/75">
+                        {item.description}
+                      </p>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+
+              {category.addOns.length > 0 && (
+                <div className="rounded-xl border border-vermilion/20 bg-sand/25 p-5">
+                  <div className="mb-3 font-mono text-xs font-medium uppercase tracking-wider text-vermilion">
+                    Add-ons
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    {category.addOns.map((addOn) => (
+                      <span
+                        key={addOn.id}
+                        className="inline-flex items-center gap-2 rounded-full border border-vermilion/25 bg-ivory px-3 py-1.5 text-sm text-espresso"
+                      >
+                        <span>{addOn.name}</span>
+                        <span className="font-display font-bold text-vermilion">
+                          +₹{addOn.price}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+
+          {showZenith && (
+            <div className="space-y-6">
+              <div className="border-b border-vermilion/20 pb-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h3 className="font-display text-2xl font-bold tracking-wide text-espresso md:text-3xl">
+                    {ZENITH_CATEGORY_LABEL}
+                  </h3>
+                  <span className="font-display text-2xl font-bold text-vermilion">
+                    ₹{zenith.price}
+                  </span>
+                </div>
+                <p className="mt-2 text-base text-espresso/80">
+                  {zenith.description}
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-vermilion">
+                  {zenith.availability} {zenith.note}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+                {zenith.techniques.map((technique) => (
+                  <div
+                    key={technique}
+                    className="rounded-xl border border-sand/80 bg-ivory p-4 text-center font-display text-sm font-medium text-espresso"
+                  >
+                    {technique}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {!hasVisibleContent && (
+            <div className="py-12 text-center text-espresso/75">
+              No menu items found for {activeCategory}.
+            </div>
+          )}
+        </motion.div>
+
+        {/* Tax and service charge note */}
+        <p className="mt-12 border-t border-vermilion/20 pt-6 text-xs text-espresso/70">
+          {MENU_DATA.footerNote}
+        </p>
       </div>
     </section>
   );

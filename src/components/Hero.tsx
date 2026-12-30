@@ -1,141 +1,121 @@
-import ImagePlaceholder from "@/components/ImagePlaceholder";
-import { CloudPattern, WavePattern } from "@/components/ImagePlaceholder";
+"use client";
+
 import { motion } from "motion/react";
+import ImagePlaceholder, {
+  CloudPattern,
+  WavePattern,
+} from "@/components/ImagePlaceholder";
 
 /**
- * Hero - The premium first viewport.
- *
- * Requirements from brief:
- * - Expressive oversized typography: "COFFEE, REIMAGINED."
- * - Supporting copy: "An exploration of coffee, craft and unexpected flavour."
- * - Strong vermilion and ivory contrast
- * - Original cloud/wave visual elements
- * - Interesting editorial layout
- * - Clear menu CTA linking to #menu
- * - Visit CTA linking to #contact
- * - Carefully designed image placeholder retaining composition
- * - Must look exceptional on desktop and mobile
+ * Hero - The primary viewport for Okiro Coffee Roasters.
  */
-
 export function Hero() {
   return (
     <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[var(--color-ivory, #f5f0e7)]"
+      id="top"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ivory pt-20"
     >
-      {/* Decorative wave pattern at top */}
       <WavePattern
         size={120}
-        color="rgba(217, 75, 63, 0.1)"
-        className="absolute top-0 left-1/2 -translate-x-1/2"
+        color="rgba(217, 75, 63, 0.12)"
+        className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2"
       />
 
-      {/* Decorative cloud motif */}
       <CloudPattern
         size={80}
-        color="rgba(217, 75, 63, 0.08)"
-        className="absolute bottom-0 right-0 -translate-y-1/2"
+        color="rgba(217, 75, 63, 0.1)"
+        className="pointer-events-none absolute right-6 bottom-6"
       />
 
-      <div className="max-w-7xl mx-auto px-6 py-24 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 items-center max-w-5xl">
-          {/* Text Content */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16 lg:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            {/* Category label */}
-            <span
-              className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--color-vermilion, #d94b3f)]/10 text-[var(--color-vermilion, #d94b3f)] text-sm font-medium uppercase tracking-wider rounded-full mb-6"
-            >
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-vermilion/10 px-3 py-1.5 text-sm font-medium uppercase tracking-wider text-vermilion">
               <CloudPattern size={12} className="h-3 w-3" />
               SPECIALTY COFFEE
             </span>
 
-            {/* Main headline with Motion reveal */}
             <motion.h1
-              className="text-6xl md:text-8xl lg:text-9xl font-display font-bold text-[var(--color-espresso, #241b18)] leading-tight mb-6"
-              animate={{ opacity: [0, 1], y: [30, 0] }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              className="mb-6 font-display text-5xl font-bold leading-none tracking-tight text-espresso sm:text-7xl lg:text-8xl"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
             >
-              COFFEE,
+              <span className="block">COFFEE,</span>
+              <span className="block text-vermilion">REIMAGINED.</span>
             </motion.h1>
 
-            <motion.h1
-              className="text-6xl md:text-8xl lg:text-9xl font-display font-bold text-[var(--color-vermilion, #d94b3f)] leading-tight mb-6"
-              animate={{ opacity: [0, 1], y: [30, 0] }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              REIMAGINED.
-            </motion.h1>
-
-            {/* Supporting copy */}
             <motion.p
-              className="text-lg md:text-xl text-[var(--color-espresso, #241b18)] leading-relaxed max-w-xl mb-8"
-              animate={{ opacity: [0, 1], y: [30, 0] }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              className="mb-8 max-w-xl text-lg leading-relaxed text-espresso/90 md:text-xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.25 }}
             >
               An exploration of coffee, craft and unexpected flavour.
             </motion.p>
 
-            {/* CTA Buttons */}
-            <div className="flex gap-4 flex-wrap">
-              {/* Menu CTA - links to menu section */}
-              <motion.Link
+            <div className="flex flex-wrap gap-4">
+              <motion.a
                 href="#menu"
-                className="bg-[var(--color-vermilion, #d94b3f)] text-[var(--color-ivory, #f5f0e7)] font-display font-bold py-3 px-6 rounded-full transition-all hover:shadow-lg hover:shadow-[var(--color-vermilion, #d94b3f)]/25"
-                animate={{ opacity: [0, 1], x: [20, 0] }}
-                transition={{ duration: 0.8, delay: 0.5 }}
+                className="rounded-full bg-vermilion px-7 py-3.5 font-display font-bold text-ivory transition-all hover:opacity-95 hover:shadow-lg hover:shadow-vermilion/25"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.35 }}
               >
                 Explore Menu
-              </motion.Link>
+              </motion.a>
 
-              {/* Visit CTA */}
-              <motion.Link
+              <motion.a
                 href="#contact"
-                className="border border-[var(--color-vermilion, #d94b3f)] text-[var(--color-vermilion, #d94b3f)] font-display font-bold py-3 px-6 rounded-full transition-all"
-                animate={{ opacity: [0, 1], x: [20, 0] }}
-                transition={{ duration: 0.8, delay: 0.6 }}
+                className="rounded-full border border-vermilion px-7 py-3.5 font-display font-bold text-vermilion transition-colors hover:bg-vermilion/10"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.45 }}
               >
                 Visit Us
-              </motion.Link>
+              </motion.a>
             </div>
           </div>
 
-          {/* Image placeholder with intentional composition */}
-          <div className="lg:col-span-1 self-center">
+          <div className="w-full self-center">
             <ImagePlaceholder
               size="hero"
-              alt="Hero image - Okiro Coffee Roasters premium cafe experience"
+              alt="Hero image - Okiro Coffee Roasters cafe experience"
               label={process.env.NODE_ENV !== "production"}
-              className="border-[var(--color-vermilion, #d94b3f)]"
+              className="border-vermilion/40"
             />
           </div>
         </div>
-
-        {/* Bottom decorative element - subtle geometric pattern */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-t from-transparent via-[var(--color-vermilion, #d94b3f)]/5 to-transparent"
-        />
       </div>
+
+      <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-px bg-gradient-to-r from-transparent via-vermilion/20 to-transparent" />
     </section>
   );
 }
 
 /**
  * HeroStats - Optional secondary hero information.
- * Currently not used in main hero, but available for future expansion.
  */
 export function HeroStats() {
   return (
-    <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto py-12">
+    <div className="mx-auto grid max-w-2xl grid-cols-3 gap-6 py-12">
       <div className="text-center">
-        <div className="text-4xl md:text-5xl font-display font-bold text-[var(--color-vermilion, #d94b3f)]">393</div>
-        <div className="text-sm font-medium text-[var(--color-espresso, #241b18)] mt-1">Reviews</div>
+        <div className="font-display text-4xl font-bold text-vermilion md:text-5xl">
+          393
+        </div>
+        <div className="mt-1 text-sm font-medium text-espresso">Reviews</div>
       </div>
       <div className="text-center">
-        <div className="text-4xl md:text-5xl font-display font-bold text-[var(--color-vermilion, #d94b3f)]">4.5</div>
-        <div className="text-sm font-medium text-[var(--color-espresso, #241b18)] mt-1">/ 5</div>
+        <div className="font-display text-4xl font-bold text-vermilion md:text-5xl">
+          4.5
+        </div>
+        <div className="mt-1 text-sm font-medium text-espresso">/ 5</div>
       </div>
       <div className="text-center">
-        <div className="text-4xl md:text-5xl font-display font-bold text-[var(--color-vermilion, #d94b3f)]">7</div>
-        <div className="text-sm font-medium text-[var(--color-espresso, #241b18)] mt-1">Days</div>
+        <div className="font-display text-4xl font-bold text-vermilion md:text-5xl">
+          7
+        </div>
+        <div className="mt-1 text-sm font-medium text-espresso">Days</div>
       </div>
     </div>
   );

@@ -1,189 +1,184 @@
+"use client";
+
+import Link from "next/link";
 import { motion } from "motion/react";
-import { Twitter, Instagram, Linkedin } from "lucide-react";
+import { MapPin } from "lucide-react";
+
+const ADDRESS =
+  "VIP Estate, A-25, Khamardih Road, beside CRPF, VIP Colony, Raipur, Chhattisgarh 492014, India";
+const PHONE = "+91 99811 99949";
+const HOURS =
+  "8:00 AM – 11:30 PM, seven days a week, subject to confirmation";
+
+const FOOTER_LINKS = [
+  { href: "#top", label: "Home" },
+  { href: "#our-story", label: "Our Story" },
+  { href: "#menu", label: "Menu" },
+  { href: "#experience", label: "Experience" },
+];
+
+function InstagramIcon() {
+  return (
+    <svg
+      className="h-5 w-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function TwitterIcon() {
+  return (
+    <svg
+      className="h-5 w-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon() {
+  return (
+    <svg
+      className="h-5 w-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
 
 /**
  * Footer - Complete footer for Okiro Coffee Roasters website.
- *
- * Includes:
- * - Brand wordmark
- * - Navigation links
- * - Address
- * - Phone
- * - Hours
- * - Verified social links only
- * - Copyright
  */
-
 export function Footer() {
-  const address = "VIP Estate, A-25, Khamardih Road, beside CRPF, VIP Colony, Raipur, Chhattisgarh 492014, India";
-  const phone = "+91 99811 99949";
-  const hours = "8:00 AM – 11:30 PM, seven days a week, subject to confirmation";
-
   return (
-    <footer
-      className="bg-[var(--color-espresso, #241b18)] text-[var(--color-ivory, #f5f0e7)] py-16"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Top row - brand and nav */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          {/* Brand Wordmark */}
-          <div className="flex-shrink-0">
-            <span className="text-2xl font-display font-bold tracking-wider text-[var(--color-vermilion, #d94b3f)]">
+    <footer className="border-t border-vermilion/20 bg-espresso py-16 text-ivory">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:items-center">
+          <div>
+            <Link
+              href="#top"
+              className="font-display text-2xl font-bold tracking-wider text-vermilion"
+            >
               OKIRO
+            </Link>
+          </div>
+
+          <nav aria-label="Footer">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-ivory/90 transition-colors hover:text-vermilion"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:text-right">
+            <Link
+              href="#contact"
+              className="inline-block rounded-full bg-vermilion px-5 py-2.5 font-display text-sm font-bold text-ivory transition-opacity hover:opacity-90"
+            >
+              Visit Us
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 border-t border-vermilion/20 pt-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="flex items-start gap-2.5">
+            <MapPin
+              className="mt-0.5 h-[18px] w-[18px] shrink-0 text-vermilion"
+              aria-hidden="true"
+            />
+            <span className="text-sm leading-relaxed text-ivory/85">
+              {ADDRESS}
             </span>
           </div>
 
-          {/* Navigation */}
-          <nav className="space-y-3">
-            <motion.ul
-              className="grid grid-cols-2 md:grid-cols-4 gap-4"
-              animateChildren
-              duration="0.4"
-            >
-              <motion.li>
-                <motion.a
-                  href="/"
-                  className="hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-                  animate={{ opacity: [0, 1], y: [5, 0] }}
-                  transition={{ duration: 0.4 }}
-                >
-                  Home
-                </motion.a>
-              </motion.li>
-              <motion.li>
-                <motion.a
-                  href="/our-story"
-                  className="hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-                  animate={{ opacity: [0, 1], y: [5, 0] }}
-                  transition={{ duration: 0.4 }}
-                >
-                  Our Story
-                </motion.a>
-              </motion.li>
-              <motion.li>
-                <motion.a
-                  href="/menu"
-                  className="hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-                  animate={{ opacity: [0, 1], y: [5, 0] }}
-                  transition={{ duration: 0.4 }}
-                >
-                  Menu
-                </motion.a>
-              </motion.li>
-              <motion.li>
-                <motion.a
-                  href="/experience"
-                  className="hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-                  animate={{ opacity: [0, 1], y: [5, 0] }}
-                  transition={{ duration: 0.4 }}
-                >
-                  Experience
-                </motion.a>
-              </motion.li>
-            </motion.ul>
-          </nav>
-
-          {/* Visit Us CTA */}
           <div>
-            <motion.a
-              href="/visit-us"
-              className="bg-[var(--color-vermilion, #d94b3f)] text-[var(--color-ivory, #f5f0e7)] font-display font-bold py-2 px-4 rounded-full transition-all hover:opacity-90"
-              animate={{ opacity: [0, 1], y: [5, 0] }}
-              transition={{ duration: 0.4 }}
+            <a
+              href={`tel:${PHONE.replace(/\s+/g, "")}`}
+              className="text-sm font-medium text-ivory/90 transition-colors hover:text-vermilion"
             >
-              Visit Us
-            </motion.a>
-          </div>
-        </div>
-
-        {/* Bottom section - address, phone, hours, social, copyright */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 pt-8 border-t border-[var(--color-vermilion, #d94b3f)]/20">
-          {/* Address */}
-          <div>
-            <motion.div
-              className="flex items-start gap-2"
-              animate={{ opacity: [0, 1], y: [5, 0] }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <MapMarker
-                className="text-[var(--color-vermilion, #d94b3f)] flex-shrink-0"
-                width={18}
-                height={18}
-              />
-              <span className="text-sm">
-                {address}
-              </span>
-            </motion.div>
+              {PHONE}
+            </a>
           </div>
 
-          {/* Phone */}
           <div>
-            <motion.a
-              href={`tel:${phone.replace(/\s+/g, "")}`}
-              className="hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-              animate={{ opacity: [0, 1], y: [5, 0] }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              {phone}
-            </motion.a>
+            <p className="text-sm leading-relaxed text-ivory/85">{HOURS}</p>
           </div>
 
-          {/* Hours */}
-          <div>
-            <motion.p
-              className="text-sm"
-              animate={{ opacity: [0, 1], y: [5, 0] }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              {hours}
-            </motion.p>
-          </div>
-
-          {/* Social links - verified only */}
-          <div className="flex gap-4">
-            <motion.a
+          <div className="flex items-center gap-4">
+            <a
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-              animate={{ opacity: [0, 1], y: [5, 0] }}
-              transition={{ duration: 0.4 }}
+              aria-label="Instagram"
+              className="text-ivory/85 transition-colors hover:text-vermilion"
             >
-              <Instagram className="size-5" />
-            </motion.a>
-
-            <motion.a
+              <InstagramIcon />
+            </a>
+            <a
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-              animate={{ opacity: [0, 1], y: [5, 0] }}
-              transition={{ duration: 0.4 }}
+              aria-label="Twitter"
+              className="text-ivory/85 transition-colors hover:text-vermilion"
             >
-              <Twitter className="size-5" />
-            </motion.a>
-
-            <motion.a
+              <TwitterIcon />
+            </a>
+            <a
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--color-vermilion, #d94b3f)] transition-colors"
-              animate={{ opacity: [0, 1], y: [5, 0] }}
-              transition={{ duration: 0.4 }}
+              aria-label="LinkedIn"
+              className="text-ivory/85 transition-colors hover:text-vermilion"
             >
-              <Linkedin className="size-5" />
-            </motion.a>
+              <LinkedinIcon />
+            </a>
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-[var(--color-vermilion, #d94b3f)]/20 text-center text-sm">
+        <div className="mt-12 border-t border-vermilion/20 pt-8 text-center text-sm">
           <motion.p
-            className="text-[var(--color-vermilion, #d94b3f)]/60"
-            animate={{ opacity: [0, 1], y: [5, 0] }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-ivory/60"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
           >
-            © {new Date().getFullYear()} Okiro Coffee Roasters. All rights reserved.
+            &copy; {new Date().getFullYear()} Okiro Coffee Roasters. All rights
+            reserved.
           </motion.p>
         </div>
       </div>
